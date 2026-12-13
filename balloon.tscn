@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d1n0yhunbceyw"]
+
+[ext_resource type="Script" uid="uid://igp5daatmxvq" path="res://balloon.gd" id="1_r345k"]
+[ext_resource type="Texture2D" uid="uid://d7fty0pco1jx" path="res://Balloon.png" id="2_4emby"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jj3vs"]
+size = Vector2(159, 329)
+
+[node name="Balloon" type="Area2D" unique_id=1957989723]
+script = ExtResource("1_r345k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=46387307]
+texture = ExtResource("2_4emby")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1476074504]
+position = Vector2(-14.5, 30.5)
+shape = SubResource("RectangleShape2D_jj3vs")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1652868614]

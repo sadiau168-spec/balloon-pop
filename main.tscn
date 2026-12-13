@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://qowdooajk6ux"]
+
+[ext_resource type="Script" uid="uid://bh47b7rbfp01a" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="PackedScene" uid="uid://d1n0yhunbceyw" path="res://balloon.tscn" id="2_272bh"]
+[ext_resource type="Texture2D" uid="uid://5sqxq3wakpsc" path="res://Cartoon Explosion Burst Sprite.png" id="3_5vw27"]
+[ext_resource type="AudioStream" uid="uid://bfwap7kj3nodr" path="res://boo.wav" id="4_kek77"]
+[ext_resource type="AudioStream" uid="uid://dx0wso71sxg1n" path="res://pop.wav" id="5_4c57u"]
+[ext_resource type="AudioStream" uid="uid://0oblnrftwhjt" path="res://boom.wav" id="6_efxa6"]
+
+[node name="Main" type="Node2D" unique_id=1620255334]
+script = ExtResource("1_7mycd")
+balloon_scene = ExtResource("2_272bh")
+bomb_texture = ExtResource("3_5vw27")
+
+[node name="FlashRect" type="ColorRect" parent="." unique_id=231112628]
+modulate = Color(1, 1, 1, 0.019607844)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(4.235506e-06, 0.6574261, 0.8840552, 1)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=46711098]
+wait_time = 0.6
+
+[node name="GameTimer" type="Timer" parent="." unique_id=1078185604]
+
+[node name="BooPlayer" type="AudioStreamPlayer2D" parent="." unique_id=728776686]
+stream = ExtResource("4_kek77")
+
+[node name="PopPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1246998084]
+stream = ExtResource("5_4c57u")
+
+[node name="BoomPlayer" type="AudioStreamPlayer2D" parent="." unique_id=38988947]
+stream = ExtResource("6_efxa6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1641587613]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=2059959375]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: 0"
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer" unique_id=407159086]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -65.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "Time: 30"
+
+[node name="StartScreen" type="Panel" parent="CanvasLayer" unique_id=990483188]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/StartScreen" unique_id=1794935840]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="StartButton" type="Button" parent="CanvasLayer/StartScreen/VBoxContainer" unique_id=1588261536]
+layout_mode = 2
+text = "START"
+
+[node name="Label" type="Label" parent="CanvasLayer/StartScreen/VBoxContainer" unique_id=1662045551]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "BALLOON POP!!"
+
+[node name="GameOverScreen" type="Panel" parent="CanvasLayer" unique_id=1065115602]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameOverScreen" unique_id=1243550997]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="RestartGameButton" type="Button" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=2032937755]
+layout_mode = 2
+text = "PLAY AGAIN!!!"
+
+[node name="BestScoreLabel" type="Label" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=1478785111]
+layout_mode = 2
+
+[node name="FinalScoreLabel" type="Label" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=1510584614]
+layout_mode = 2
+
+[node name="ExplosionParticles" type="CPUParticles2D" parent="." unique_id=776148024]
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 150.0
+initial_velocity_max = 350.0
+scale_amount_min = 8.0
+scale_amount_max = 15.0
+color = Color(0.63324445, 0.36727652, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=134018459]
+anchor_mode = 0
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/StartScreen/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameOverScreen/VBoxContainer/RestartGameButton" to="." method="_on_restart_game_button_pressed"]
